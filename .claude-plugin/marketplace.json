@@ -1,0 +1,17 @@
+{
+  "name": "adnui",
+  "owner": {
+    "name": "Skillsail GmbH",
+    "url": "https://adnui.com"
+  },
+  "description": "The Adnui plugin for Claude Code and Cowork.",
+  "plugins": [
+    {
+      "name": "adnui",
+      "source": "./",
+      "description": "Connect Claude to your Google Ads and Meta ad accounts through Adnui. Compare campaign performance, find spend without results and plan experiments and campaigns for your approval.",
+      "version": "0.1.0",
+      "category": "marketing"
+    }
+  ]
+}

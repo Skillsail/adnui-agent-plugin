@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "adnui": {
+      "type": "http",
+      "url": "https://mcp.adnui.com/mcp"
+    }
+  }
+}

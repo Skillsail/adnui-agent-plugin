@@ -1,0 +1,17 @@
+{
+  "name": "adnui",
+  "displayName": "Adnui",
+  "version": "0.1.0",
+  "description": "Connect Claude to your Google Ads and Meta ad accounts through Adnui. Compare campaign performance, find spend without results and plan experiments and campaigns for your approval.",
+  "author": {
+    "name": "Skillsail GmbH",
+    "url": "https://adnui.com"
+  },
+  "homepage": "https://adnui.com",
+  "repository": "https://github.com/Skillsail/adnui-agent-plugin",
+  "license": "MIT",
+  "keywords": ["advertising", "google-ads", "meta-ads", "marketing", "mcp"],
+  "supportUrl": "https://adnui.com/contact",
+  "privacyPolicyUrl": "https://adnui.com/legal/privacy",
+  "termsOfServiceUrl": "https://adnui.com/legal/terms"
+}
