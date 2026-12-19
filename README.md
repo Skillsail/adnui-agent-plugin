@@ -1,46 +1,53 @@
 # Adnui for Claude
 
-Let Claude work on your Google Ads and Meta ads. This plugin connects Claude Code and Cowork to [Adnui](https://adnui.com)'s hosted MCP server. Claude can compare campaign performance, find spend without results and plan experiments. Where your Adnui workspace allows it, Claude can also draft campaigns and social posts. You approve every campaign change yourself, and new campaigns start paused.
+Compare Google Ads and Meta results, find campaigns that spent money without a conversion and draft changes with [Adnui](https://adnui.com/mcp/). Use Claude Code or Cowork to prepare Google Search campaigns and review the exact keywords, ad copy, destination and budget. In invited workspaces you can also prepare Facebook Feed campaigns, Facebook Page posts, Instagram photos and Threads updates.
 
-This repository holds the plugin only. It contains no Adnui app code, credentials, API keys or secret headers.
+You need an Adnui account, a plan that covers your ad accounts and permission to use them. Meta campaign creation and social publishing require an invitation. The connected workspace, your permissions and the approval features of your client determine which actions are available.
 
-## Install
+## Install and connect
 
-You need an Adnui account with at least one connected ad account. Sign up at [adnui.com](https://adnui.com).
+1. Sign in to [Adnui](https://app.adnui.com) and connect the accounts you want to use under **Ad accounts**. Threads requires its own login.
+2. In Claude Code, add the marketplace and install the plugin. You can also use the `/plugin` menu.
 
-In a terminal, run:
+   ```sh
+   claude plugin marketplace add Skillsail/adnui-agent-plugin
+   claude plugin install adnui@adnui
+   ```
 
-```sh
-claude plugin marketplace add Skillsail/adnui-agent-plugin
-claude plugin install adnui@adnui
-```
+3. In Claude Code, open `/mcp`, select **adnui** and authenticate. In Cowork, install the plugin and connect Adnui under **Connectors**. Review the workspace and permissions in Adnui before choosing **Connect agent**. Keep passwords and verification codes in the sign-in flow.
 
-You can also add the marketplace and install the plugin from the `/plugin` menu in Claude Code. Then start Claude Code, run `/mcp`, select **adnui** and sign in. Your browser opens Adnui's sign-in page. Sign in and select **Connect agent**.
+## Try it
 
-Cowork loads this plugin too. After installing it, connect Adnui under **Connectors**.
+- “Compare last week's Google Ads and Meta results with the previous seven days. Keep each currency separate.”
+- “Which campaigns spent at least €100 with no attributed conversions in the past seven complete days?”
+- “Draft a Google Search ad for my print shop. Ask me for the budget and keywords. Leave it in Adnui.”
+- “Show me the images I can use for a Facebook Feed campaign and the Page it would run from.”
+- “Save a Facebook Page draft announcing our Saturday opening. Leave it unpublished.”
 
-## Use it
-
-Ask in your own words, for example "Why did my Meta costs go up last week?" The bundled `paid-media-review` skill shows Claude how to use Adnui's tools safely. Or start with a command:
-
-| Command | What it does |
+| Command | Result |
 | --- | --- |
-| `/adnui:weekly-review [account]` | Compares the last 7 complete days with the 7 days before. |
-| `/adnui:spend-leaks [account] [days]` | Finds campaigns with spend but no conversions, or with a rising cost per conversion. |
-| `/adnui:draft-ad [what to promote]` | Plans an ad and asks you to approve it. |
+| `/adnui:weekly-review [account]` | Compares two seven-day periods. |
+| `/adnui:spend-leaks [account] [days]` | Flags spend without conversions and rising cost per conversion. |
+| `/adnui:draft-ad [brief]` | Saves a campaign draft for inspection. |
 
-The weekly review and the spend check only read your reports.
+The first two commands only read reports. In a standard workspace, you can also save a proposed experiment with a success measure and stopping rule. An experiment decision changes only the record in Adnui.
 
-## Server
+## What happens when you approve
 
-- **URL:** `https://mcp.adnui.com/mcp`
-- **Transport:** Streamable HTTP
-- **Authentication:** OAuth, handled by Claude
+Saving a draft leaves your advertising accounts unchanged. Check the full plan before making a decision. Campaigns start paused. Creation, activation and pausing each require a separate owner decision on the original connection. Activation can lead to ad charges from Google or Meta. Verify the resulting status and check delivery in the ad platform.
 
-## Privacy
+Google changes need an interactive owner form. When Meta returns a review link, the signed-in owner decides in Adnui. Publishing can make a post public immediately. Editing or deleting a supported Facebook Page post requires another decision. If a form is dismissed or a result is uncertain, check the saved draft and current provider status before taking any further action.
 
-Claude sees only the ad accounts you connect in Adnui. You can disconnect Claude at any time under **Agents** in the Adnui app. Read the [privacy policy](https://adnui.com/legal/privacy) and the [terms](https://adnui.com/legal/terms).
+## Connection and privacy
+
+The plugin adds skills and one hosted MCP server at `https://mcp.adnui.com/mcp` over Streamable HTTP with OAuth. It runs no local server, scripts or hooks and requires no API key. Claude sends tool arguments such as account identifiers, date ranges, ad copy, media references and budgets to Adnui. Adnui returns authorized reports, draft details and decision receipts to Claude. Adnui uses your connected platforms to retrieve data and carry out approved changes.
+
+Review [data handling](https://adnui.com/legal/privacy), [deletion instructions](https://adnui.com/legal/data-deletion) and [terms](https://adnui.com/legal/terms). Revoke Claude access under **Agents** in Adnui. Disconnecting an agent does not stop running ads or remove published content.
+
+## Troubleshooting
+
+If no accounts appear, check the selected workspace and account connections in Adnui. If an action is missing, check the account's permissions and whether your client can show the required review. A draft belongs to the connection that saved it. Return to that connection before requesting a decision. For sign-in errors, restart authentication from the client. See the [documentation](https://adnui.com/docs) or [contact support](https://adnui.com/contact) without including tokens or customer records.
 
 ## License
 
-[MIT](LICENSE). The license covers the files in this repository, not the Adnui service.
+The [MIT license](LICENSE) covers this plugin. The hosted service has its own terms.
