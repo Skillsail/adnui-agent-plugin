@@ -9,8 +9,8 @@
     {
       "name": "adnui",
       "source": "./",
-      "description": "Connect Claude to your Google Ads and Meta ad accounts through Adnui. Compare campaign performance, find spend without results and plan experiments and campaigns for your approval.",
-      "version": "0.1.0",
+      "description": "Compare Google Ads and Meta results, draft campaigns and social posts, and review each change in Adnui. New campaigns start paused. Meta publishing requires an invitation.",
+      "version": "0.2.0",
       "category": "marketing"
     }
   ]

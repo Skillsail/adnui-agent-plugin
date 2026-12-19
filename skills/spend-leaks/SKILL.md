@@ -1,16 +1,16 @@
 ---
 name: spend-leaks
-description: Find Google Ads or Meta campaigns that spend without conversions, or whose cost per conversion is rising, through Adnui.
+description: Find Google Ads or Meta campaigns with spend and no conversions or rising cost per conversion through Adnui.
 argument-hint: "[account] [days]"
 disable-model-invocation: true
-allowed-tools: mcp__plugin_adnui_adnui__list_accounts, mcp__plugin_adnui_adnui__find_spend_leaks
 ---
 
-Find where my ad spend is not paying off. Follow the paid-media-review skill from this plugin. Request: $ARGUMENTS
+Follow the paid-media-review skill. Use the following scope and thresholds.
 
-1. Call `list_accounts`. Use the account named above, or every available live account if none is named. If no account is available, say so and point me to Ad accounts in the Adnui app.
-2. For each account, call `find_spend_leaks`. Use the number of complete days named above, or the tool's default of 7. Keep the default thresholds unless I gave others, and say which ones you used.
-3. List campaigns with zero conversions separately from campaigns whose cost per conversion rose. Give the spend and the change for each.
-4. Suggest one reversible check or experiment for the largest item. A flag is not proof of waste: tracking, attribution lag and mix can explain it.
+$ARGUMENTS
 
-Do not pause, change or save anything.
+1. Call `list_accounts`. Match the requested accounts. If several are available and the scope is unclear, clarify first.
+2. Use `find_spend_leaks` for each match with the identifiers required by this workspace. Default to seven complete days, 100 in account currency and a 25% increase unless the user specifies other thresholds. State the thresholds. If the tool is unavailable, explain the limitation.
+3. Separate campaigns with zero conversions from campaigns whose cost per conversion rose. Show spend and change, keeping currencies separate. Explain missing data and suggest one reversible check for tracking, attribution lag or mix.
+
+Read reports only. Do not pause, change or save anything.
