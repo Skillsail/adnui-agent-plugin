@@ -9,7 +9,7 @@
     {
       "name": "adnui",
       "source": "./",
-      "description": "Compare Google Ads and Meta results, draft campaigns and social posts, and review each change in Adnui. New campaigns start paused. Meta publishing requires an invitation.",
+      "description": "Review ad spend and conversions, compare campaigns and save plans in Adnui. Google Ads is in limited beta. Meta campaign creation and publishing require an invitation.",
       "category": "marketing"
     }
   ]
