@@ -5,7 +5,7 @@ argument-hint: "[what to promote]"
 disable-model-invocation: true
 ---
 
-Follow the paid-media-review skill. Treat the following as the advertiser's brief.
+Load the paid-media-review skill from this plugin before the first tool call, then follow it. Treat the following as the advertiser's brief.
 
 $ARGUMENTS
 

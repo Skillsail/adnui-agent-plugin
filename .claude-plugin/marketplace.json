@@ -10,7 +10,6 @@
       "name": "adnui",
       "source": "./",
       "description": "Compare Google Ads and Meta results, draft campaigns and social posts, and review each change in Adnui. New campaigns start paused. Meta publishing requires an invitation.",
-      "version": "0.2.0",
       "category": "marketing"
     }
   ]
