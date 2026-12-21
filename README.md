@@ -1,6 +1,6 @@
 # Adnui for Claude
 
-Compare Google Ads and Meta results, find campaigns that spent money without a conversion and draft changes with [Adnui](https://adnui.com/mcp/). Use Claude Code or Cowork to prepare Google Search campaigns and review the exact keywords, ad copy, destination and budget. In invited workspaces you can also prepare Facebook Feed campaigns, Facebook Page posts, Instagram photos and Threads updates.
+Compare Google Ads and Meta results, find campaigns that spent money without a conversion and draft changes with [Adnui](https://adnui.com/mcp). Use Claude Code or Cowork to prepare Google Search campaigns and review the exact keywords, ad copy, destination and budget. In invited workspaces you can also prepare Facebook Feed campaigns, Facebook Page posts, Instagram photos and Threads updates.
 
 You need an Adnui account, a plan that covers your ad accounts and permission to use them. Meta campaign creation and social publishing require an invitation. The connected workspace, your permissions and the approval features of your client determine which actions are available.
 
@@ -14,7 +14,9 @@ You need an Adnui account, a plan that covers your ad accounts and permission to
    claude plugin install adnui@adnui
    ```
 
-3. In Claude Code, open `/mcp`, select **adnui** and authenticate. In Cowork, install the plugin and connect Adnui under **Connectors**. Review the workspace and permissions in Adnui before choosing **Connect agent**. Keep passwords and verification codes in the sign-in flow.
+3. In Claude Code, open `/mcp`, select **plugin:adnui:adnui** and authenticate. In Cowork, install the plugin and connect Adnui under **Connectors**. Review the workspace and permissions in Adnui before choosing **Connect agent**. Keep passwords and verification codes in the sign-in flow.
+
+To get a newer version later, run `claude plugin marketplace update adnui` and `claude plugin update adnui@adnui`, then restart Claude Code.
 
 ## Try it
 
@@ -23,14 +25,16 @@ You need an Adnui account, a plan that covers your ad accounts and permission to
 - “Draft a Google Search ad for my print shop. Ask me for the budget and keywords. Leave it in Adnui.”
 - “Show me the images I can use for a Facebook Feed campaign and the Page it would run from.”
 - “Save a Facebook Page draft announcing our Saturday opening. Leave it unpublished.”
+- “Which saved drafts are still waiting for my decision?”
 
 | Command | Result |
 | --- | --- |
 | `/adnui:weekly-review [account]` | Compares two seven-day periods. |
 | `/adnui:spend-leaks [account] [days]` | Flags spend without conversions and rising cost per conversion. |
 | `/adnui:draft-ad [brief]` | Saves a campaign draft for inspection. |
+| `/adnui:drafts [account or draft]` | Lists saved drafts and what each one needs next. |
 
-The first two commands only read reports. In a standard workspace, you can also save a proposed experiment with a success measure and stopping rule. An experiment decision changes only the record in Adnui.
+`weekly-review`, `spend-leaks` and `drafts` only read. In Claude Code they use their read-only Adnui tools without a permission prompt. Saving a draft and requesting a decision still ask first. In a standard workspace, you can also save a proposed experiment with a success measure and stopping rule. An experiment decision changes only the record in Adnui.
 
 ## What happens when you approve
 
@@ -46,7 +50,7 @@ Review [data handling](https://adnui.com/legal/privacy), [deletion instructions]
 
 ## Troubleshooting
 
-If no accounts appear, check the selected workspace and account connections in Adnui. If an action is missing, check the account's permissions and whether your client can show the required review. A draft belongs to the connection that saved it. Return to that connection before requesting a decision. For sign-in errors, restart authentication from the client. See the [documentation](https://adnui.com/docs) or [contact support](https://adnui.com/contact) without including tokens or customer records.
+If no accounts appear, check the selected workspace and account connections in Adnui. If an action is missing, check the account's permissions and whether your client can show the required review. A draft belongs to the connection that saved it. Return to that connection before requesting a decision. For sign-in errors, restart authentication from the client. See the [documentation](https://adnui.com/docs) or [contact support](https://adnui.com/contact) without including tokens or customer records. To report a security concern, email [hello@adnui.com](mailto:hello@adnui.com).
 
 ## License
 

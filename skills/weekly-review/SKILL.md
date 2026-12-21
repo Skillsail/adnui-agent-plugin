@@ -3,9 +3,12 @@ name: weekly-review
 description: Compare the last seven complete days of Google Ads or Meta performance with the previous seven through Adnui.
 argument-hint: "[account]"
 disable-model-invocation: true
+allowed-tools:
+  - mcp__plugin_adnui_adnui__list_accounts
+  - mcp__plugin_adnui_adnui__campaign_performance
 ---
 
-Follow the paid-media-review skill. Use the following account selection.
+Load the paid-media-review skill from this plugin before the first tool call, then follow it. Use the following account selection.
 
 $ARGUMENTS
 

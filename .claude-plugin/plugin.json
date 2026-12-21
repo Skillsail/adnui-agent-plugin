@@ -1,7 +1,7 @@
 {
   "name": "adnui",
   "displayName": "Adnui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Compare Google Ads and Meta results, draft campaigns and social posts, and review each change in Adnui. New campaigns start paused. Meta publishing requires an invitation.",
   "author": {
     "name": "Skillsail GmbH",
@@ -10,7 +10,9 @@
   "homepage": "https://adnui.com",
   "repository": "https://github.com/Skillsail/adnui-agent-plugin",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": ["advertising", "google-ads", "meta-ads", "marketing", "mcp"],
+  "documentationUrl": "https://adnui.com/docs",
   "supportUrl": "https://adnui.com/contact",
   "privacyPolicyUrl": "https://adnui.com/legal/privacy",
   "termsOfServiceUrl": "https://adnui.com/legal/terms"

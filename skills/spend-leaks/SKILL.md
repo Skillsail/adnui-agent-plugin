@@ -3,9 +3,12 @@ name: spend-leaks
 description: Find Google Ads or Meta campaigns with spend and no conversions or rising cost per conversion through Adnui.
 argument-hint: "[account] [days]"
 disable-model-invocation: true
+allowed-tools:
+  - mcp__plugin_adnui_adnui__list_accounts
+  - mcp__plugin_adnui_adnui__find_spend_leaks
 ---
 
-Follow the paid-media-review skill. Use the following scope and thresholds.
+Load the paid-media-review skill from this plugin before the first tool call, then follow it. Use the following scope and thresholds.
 
 $ARGUMENTS
 
