@@ -2,7 +2,7 @@
   "mcpServers": {
     "adnui": {
       "type": "http",
-      "url": "https://mcp.adnui.com/mcp"
+      "url": "https://mcp.adnui.com/claude/mcp"
     }
   }
 }
